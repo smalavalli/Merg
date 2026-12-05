@@ -19,6 +19,7 @@
   <script>
     (function () {
       var IOS_URL = "https://apps.apple.com/app/id6839304168";
+      var DESKTOP_URL = "https://merg.life/";
 
       // Flip USE_CUSTOM_LISTING to true once Google Play approves &listing=carousels
       var USE_CUSTOM_LISTING = false;
@@ -34,7 +35,7 @@
           encodeURIComponent("utm_source=" + src + "&utm_medium=social");
       }
 
-      window.__MERG_LINKS = { ios: IOS_URL, android: ANDROID_URL };
+      window.__MERG_LINKS = { ios: IOS_URL, android: ANDROID_URL, desktop: DESKTOP_URL };
 
       var ua = navigator.userAgent || "";
       var isAndroid = /Android/i.test(ua);
@@ -46,6 +47,8 @@
         window.location.replace(ANDROID_URL);
       } else if (isIOS) {
         window.location.replace(IOS_URL);
+      } else {
+        window.location.replace(DESKTOP_URL);
       }
     })();
   </script>
